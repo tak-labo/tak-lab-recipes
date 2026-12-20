@@ -1,0 +1,8 @@
+#!ipxe
+# Example only: adapt paths to the tree produced by
+#   proxmox-auto-install-assistant prepare-iso --pxe --pxe-loader ipxe
+# and to your provisioning HTTP server.
+set base http://192.0.2.10/proxmox-pxe
+kernel ${base}/vmlinuz ramdisk_size=16777216 rw quiet
+initrd ${base}/initrd.img
+boot

@@ -1,0 +1,11 @@
+# Example Workflow binding the pre-install template to one machine.
+apiVersion: tinkerbell.org/v1alpha2
+kind: Workflow
+metadata:
+  name: node-01-pre-install
+  namespace: default
+spec:
+  templateRef: pre-install-checks
+  hardwareRef: node-01
+  hardwareMap:
+    device_1: "00:00:5e:00:53:01"

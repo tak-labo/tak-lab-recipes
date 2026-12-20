@@ -1,0 +1,25 @@
+# Example Template. In this design the OS installer does the work, so the
+# HookOS workflow is intentionally minimal: it exists for cases where you
+# want a pre-install step (disk wipe, firmware check) before rebooting
+# into the installer.
+apiVersion: tinkerbell.org/v1alpha2
+kind: Template
+metadata:
+  name: pre-install-checks
+  namespace: default
+spec:
+  data: |
+    version: "0.1"
+    name: pre-install-checks
+    global_timeout: 600
+    tasks:
+      - name: "pre-install"
+        worker: "{{.device_1}}"
+        actions:
+          - name: "wipe-disk-signatures"
+            image: quay.io/tinkerbell/actions/cexec:v1.0.0
+            timeout: 300
+            command:
+              - sh
+              - -c
+              - "wipefs -a /dev/sda || true"

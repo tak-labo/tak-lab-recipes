@@ -1,0 +1,4 @@
+#!ipxe
+# Chain to the Talos Image Factory PXE script.
+# Replace <schematic-id> and <version> with your own.
+chain --replace --autofree https://pxe.factory.talos.dev/pxe/<schematic-id>/v1.10.0/metal-amd64

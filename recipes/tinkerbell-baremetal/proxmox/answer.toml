@@ -1,0 +1,18 @@
+# Minimal Proxmox VE automated-installation answer file example.
+# Replace every value; in particular set a real root password hash or SSH
+# key through your own secret management, never commit a real one.
+[global]
+keyboard = "en-us"
+country = "us"
+fqdn = "node-01.example.invalid"
+mailto = "admin@example.invalid"
+timezone = "UTC"
+# root_password = "..."        # set via secret management
+# root_ssh_keys = ["ssh-ed25519 AAAA..."]
+
+[network]
+source = "from-dhcp"
+
+[disk-setup]
+filesystem = "ext4"
+disk-list = ["sda"]

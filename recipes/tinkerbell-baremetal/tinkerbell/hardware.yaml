@@ -1,0 +1,38 @@
+# Example Hardware registry entry.
+# MAC/IP values are documentation ranges; replace with your own inventory.
+# Keep allowPXE false except while installing this specific machine.
+apiVersion: tinkerbell.org/v1alpha2
+kind: Hardware
+metadata:
+  name: node-01
+  namespace: default
+spec:
+  disks:
+    - /dev/sda
+  interfaces:
+    - dhcp:
+        mac: "00:00:5e:00:53:01"
+        hostname: node-01
+        arch: x86_64
+        uefi: true
+        ip:
+          address: 192.0.2.11
+          netmask: 255.255.255.0
+          gateway: 192.0.2.1
+          family: 4
+        name_servers:
+          - 192.0.2.53
+      netboot:
+        allowPXE: false
+        # Point the iPXE script at the target installer instead of HookOS.
+        # See ../proxmox/ipxe-snippet.txt and ../talos/ipxe-chain.txt.
+        ipxe:
+          url: "http://192.0.2.10/boot/node-01.ipxe"
+  metadata:
+    instance:
+      hostname: node-01
+      id: node-01
+      operating_system:
+        distro: proxmox
+        version: "9"
+        image_slug: proxmox-ve
